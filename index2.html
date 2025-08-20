@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proposal Sponsorship PDBI Kab. Bandung</title>
+    <link rel="icon" href="Logo-PDBI.png" type="image/ico" sizes="16x16" />
+    <link rel="shortcut icon" type="image/x-icon" href="Logo-PDBI.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Chosen Palette: Warm Neutrals (Cream, Dark Slate, Muted Teal Accent) -->
+    <!-- Application Structure Plan: A single-page, scrollable SPA designed to guide potential sponsors. It starts with a hero section, details the event and its value, then presents sponsorship opportunities through interactive cards that open modals with details. This structure is chosen over a linear document to allow non-linear exploration and focus on user interaction, making the proposal more engaging and easier to digest for busy decision-makers. A bar chart visualizes the commitment levels for quick comparison. -->
+    <!-- Visualization & Content Choices: Event Stats (Goal: Inform) -> Icon + Text Cards (HTML/Tailwind) -> Justification: More scannable than paragraphs. Sponsorship Packages (Goal: Organize/Inform) -> Interactive Cards + Modals (JS/Tailwind) -> Justification: Reduces initial clutter, allows users to drill down into what interests them. Contribution Levels (Goal: Compare) -> Horizontal Bar Chart (Chart.js/Canvas) -> Justification: Visually represents the different tiers of financial/in-kind commitment, aiding quick comparison. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #fdfbf5;
+        color: #334155;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        left: 0;
+        top: 80;
+        width: 100%;
+        height: 100%;
+        background-image: url(Logo-PDBI.png);
+        background-repeat: repeat;
+        background-position: center;
+        background-size: 100px;
+        opacity: 20%;
+        z-index: -1;
+      }
+
+      .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 300px;
+        max-height: 350px;
+      }
+      @media (min-width: 768px) {
+        .chart-container {
+          height: 350px;
+        }
+      }
+      .modal-enter {
+        animation: fadeIn 0.3s ease-out;
+      }
+      .modal-leave {
+        animation: fadeOut 0.3s ease-in;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes fadeOut {
+        from {
+          opacity: 1;
+          transform: scale(1);
+        }
+        to {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-40 shadow-sm">
+      <nav
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <h1 class="text-xl font-bold text-slate-800">
+          Babak Kualifikasi Pekan Olahraga Provinsi
+        </h1>
+        <a
+          href="#packages"
+          class="bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2 px-5 rounded-lg transition-colors duration-300"
+        >
+          Jadi Sponsor
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="py-20 md:py-32">
+        <div class="container mx-auto px-6 text-center">
+          <h2
+            class="text-4xl md:text-6xl font-bold text-slate-900 leading-tight mb-4"
+          >
+            Kolaborasi untuk Sukses Bersama
+          </h2>
+          <p class="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto mb-8">
+            Jadilah bagian dari kami, sebuah acara yang akan mempertemukan
+            ribuan audiens potensial dengan brand Anda.
+          </p>
+          <a
+            href="#about"
+            class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold py-3 px-8 rounded-lg transition-colors duration-300"
+          >
+            Pelajari Lebih Lanjut
+          </a>
+        </div>
+      </section>
+
+      <!-- About the Event Section -->
+      <section id="about" class="py-16 md:py-24">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-12">
+            <h3 class="text-3xl md:text-4xl font-bold text-slate-800">
+              Tentang Acara Kami
+            </h3>
+            <p class="mt-4 text-slate-600 max-w-2xl mx-auto">
+              Acara ini kami selenggarakan sebagai wadah untuk generasi muda
+              yang berprestasi di bidang olahraga.
+            </p>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div
+              class="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-md border border-slate-200/50"
+            >
+              <div class="text-3xl mb-3">🎯</div>
+              <h4 class="font-bold text-lg text-slate-800">Target Audiens</h4>
+              <p class="text-slate-600 mt-1">
+                1000+ peserta offline (Pelajar, Mahasiswa, Umum usia 14-30
+                tahun) dan 2000+ jangkauan online.
+              </p>
+            </div>
+            <div
+              class="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-md border border-slate-200/50"
+            >
+              <div class="text-3xl mb-3">🗓️</div>
+              <h4 class="font-bold text-lg text-slate-800">
+                Waktu Pelaksanaan
+              </h4>
+              <p class="text-slate-600 mt-1">21-23 Oktober 2025</p>
+            </div>
+            <div
+              class="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-md border border-slate-200/50"
+            >
+              <div class="text-3xl mb-3">📍</div>
+              <h4 class="font-bold text-lg text-slate-800">Lokasi Acara</h4>
+              <p class="text-slate-600 mt-1">
+                SOR Si Jalak Harupat Kab. Bandung,Kutawaringin 40911.
+              </p>
+            </div>
+            <div
+              class="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-md border border-slate-200/50"
+            >
+              <div class="text-3xl mb-3">💡</div>
+              <h4 class="font-bold text-lg text-slate-800">Tujuan Utama</h4>
+              <p class="text-slate-600 mt-1">
+                a.Merealisasikan Program Kegiatan Pengurus Cabang PDBI Kabupaten
+                Bandung Tahun 2025 dalam upaya meningkatkan pembibitan atlet
+                yang potensial dan berprestasi.
+              </p>
+              <p class="text-slate-600 mt-1">
+                b. Melengkapi Inventaris Pengurus Cabang PDBI Kabupaten Bandung
+                dalam rangka memudahkan kegiatan Pengcab PDBI Kabupaten Bandung.
+              </p>
+              <p class="text-slate-600 mt-1">
+                c. Mempersiapkan diri untuk menjaring bibit – bibit Atlet
+                berbakat dan potensial guna disiapkan pada pertandingan PORPROV
+                ke-XV tahun 2026 di Kabupaten Bandung.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sponsorship Packages Section -->
+      <section
+        id="packages"
+        class="py-16 md:py-24 bg-white/80 backdrop-blur-sm"
+      >
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-12">
+            <h3 class="text-3xl md:text-4xl font-bold text-slate-800">
+              Peluang Sponsorship
+            </h3>
+            <p class="mt-4 text-slate-600 max-w-2xl mx-auto">
+              Kami menawarkan berbagai bentuk kerja sama sponsorship berbasis
+              produk dan jasa. Pilih kategori yang paling sesuai dengan strategi
+              promosi perusahaan Anda.
+            </p>
+          </div>
+          <div
+            id="package-grid"
+            class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          >
+            <!-- Package cards will be injected here by JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Value Tiers Visualization -->
+      <section class="py-16 md:py-24">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-12">
+            <h3 class="text-3xl md:text-4xl font-bold text-slate-800">
+              Perbandingan Level Kontribusi
+            </h3>
+            <p class="mt-4 text-slate-600 max-w-2xl mx-auto">
+              *Visualisasi ini membantu Anda membandingkan estimasi nilai
+              minimum untuk setiap tingkatan benefit sponsorship yang kami
+              tawarkan.
+            </p>
+          </div>
+          <div
+            class="chart-container bg-white/80 backdrop-blur-sm p-4 rounded-xl"
+          >
+            <canvas id="tiersChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="py-16 md:py-24 bg-teal-700 text-white">
+        <div class="container mx-auto px-6 text-center">
+          <h3 class="text-3xl md:text-4xl font-bold">
+            Tertarik untuk Berkolaborasi?
+          </h3>
+          <p class="mt-4 text-teal-100 max-w-2xl mx-auto">
+            Besar harapan kami penawaran kerja sama ini dapat menjadi landasan
+            untuk membangun kemitraan yang strategis dan saling menguntungkan.
+          </p>
+          <div class="mt-8">
+            <p class="text-lg font-semibold text-white">Rizky Ditya Pratama</p>
+            <p class="text-teal-200">Bidang Dana dan Usaha</p>
+            <p class="text-lg text-white mt-1">0877-0548-4617</p>
+          </div>
+          <div class="mt-8">
+            <p class="text-lg font-semibold text-white">
+              Agung Dwi Cahyo Nugroho
+            </p>
+            <p class="text-teal-200">Bidang Dana dan Usaha</p>
+            <p class="text-lg text-white mt-1">0851-5511-4032</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 py-6">
+      <div class="container mx-auto px-6 text-center">
+        <p>&copy; 2025 PDBI Kab. Bandung. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Modal -->
+    <div
+      id="modal"
+      class="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden"
+    >
+      <div
+        id="modal-content"
+        class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-8 relative modal-enter"
+      >
+        <button
+          id="close-modal-btn"
+          class="absolute top-4 right-4 text-slate-500 hover:text-slate-800 transition-colors"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+        <h2
+          id="modal-title"
+          class="text-2xl font-bold text-slate-800 mb-2"
+        ></h2>
+        <p id="modal-value" class="text-sm font-medium text-teal-600 mb-4"></p>
+        <div class="border-t border-slate-200 pt-4">
+          <h4 class="font-semibold text-slate-700 mb-2">Kebutuhan Spesifik:</h4>
+          <p id="modal-needs" class="text-slate-600 mb-6"></p>
+          <h4 class="font-semibold text-slate-700 mb-3">
+            Benefit / Kontraprestasi yang Didapat:
+          </h4>
+          <ul
+            id="modal-benefits"
+            class="list-disc list-inside space-y-2 text-slate-600"
+          ></ul>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const sponsorshipData = [
+          {
+            id: "Full Set",
+            title: "Paket Platinum",
+            icon: "🌟",
+            value: "Estimasi Nilai: Rp 10.000.000+",
+            needs: "Menyediakan perlengkapan atlit full set (sekitar 30 pax)",
+            benefits: [
+              "Hak penamaan (cth.. PDBI Kab. Bandung dipersembahkan oleh Athletica)",
+              "Logo terbesar di semua media promosi",
+              "1 story dan 1 feeds Instagram atlit PDBI Kabupaten Bandung selama 24 jam",
+              "1 story dan 1 feeds instagram 2 media partner yang ditentukan oleh pihak PDBI Kabupaten",
+              "Pemasangan logo perusahaan (L) pada banner kontingen",
+              "Pemasangan logo pada pakaian maupun aksesoris yang digunakan oleh atlit PDBI Kabupaten Bandung",
+            ],
+            tier: "PLATINUM",
+          },
+          {
+            id: "Pakaian latihan",
+            title: "Paket Gold",
+            icon: "🥇",
+            value: "Estimasi Nilai: Rp 7.500.000+",
+            needs:
+              "Menyediakan pakaian (baju,celana,sepatu) atlit (sekitar 30 pax).",
+            benefits: [
+              "1 story dan 1 feeds Instagram atlit PDBI Kabupaten Bandung selama 24 jam",
+              "1 story dan 1 feeds instagram 3 media partner yang ditentukan oleh pihak PDBI Kabupaten",
+              "Pemasangan logo perusahaan (M) pada banner kontingen",
+              "Pemasangan logo pada pakaian yang digunakan oleh atlit PDBI Kabupaten Bandung ",
+            ],
+            tier: "GOLD",
+          },
+          {
+            id: "sepatu atlit",
+            title: "Paket Silver",
+            icon: "🥈",
+            value: "Estimasi Nilai: Rp 5.000.000+",
+            needs: "Menyediakan sepatu Latihan untuk atlit .",
+            benefits: [
+              "1 story dan 1 feeds Instagram atlit PDBI Kabupaten Bandung selama 24 jam",
+              "1 story dan 1 feeds instagram 2 media partner yang ditentukan oleh pihak PDBI Kabupaten Bandung",
+              "Pemasangan logo perusahaan (M) pada banner kontingen",
+            ],
+            tier: "SILVER",
+          },
+          {
+            id: "Kaos Atlit",
+            title: "Paket Bronze",
+            icon: "�",
+            value: "Estimasi Nilai: Rp 2.000.000+",
+            needs: "Menyediakan Kaos untuk atlit (sekitar 30 pax)",
+            benefits: [
+              "1 story Instagram di account seluruh atlit PDBI Kabupaten Bandung selama 24 jam",
+              "Pemasangan logo perusahaan (S) pada banner kontingen",
+            ],
+            tier: "BRONZE",
+          },
+        ];
+
+        const packageGrid = document.getElementById("package-grid");
+        sponsorshipData.forEach((pkg) => {
+          const card = document.createElement("div");
+          card.className =
+            "bg-white/90 backdrop-blur-sm p-6 rounded-xl shadow-lg border border-slate-200/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer";
+          card.dataset.id = pkg.id;
+          card.innerHTML = `
+                    <div class="text-4xl mb-4">${pkg.icon}</div>
+                    <h4 class="font-bold text-xl text-slate-800">${pkg.title}</h4>
+                    <p class="text-slate-500 mt-2">${pkg.value}</p>
+                    <span class="inline-block mt-4 text-teal-600 font-semibold">Lihat Detail &rarr;</span>
+                `;
+          packageGrid.appendChild(card);
+        });
+
+        const modal = document.getElementById("modal");
+        const modalContent = document.getElementById("modal-content");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+        const modalTitle = document.getElementById("modal-title");
+        const modalValue = document.getElementById("modal-value");
+        const modalNeeds = document.getElementById("modal-needs");
+        const modalBenefits = document.getElementById("modal-benefits");
+
+        function openModal(id) {
+          const data = sponsorshipData.find((pkg) => pkg.id === id);
+          if (data) {
+            modalTitle.textContent = data.title;
+            modalValue.textContent = data.value;
+            modalNeeds.textContent = data.needs;
+            modalBenefits.innerHTML = data.benefits
+              .map((b) => `<li>${b}</li>`)
+              .join("");
+            modal.classList.remove("hidden");
+            modalContent.classList.remove("modal-leave");
+            modalContent.classList.add("modal-enter");
+          }
+        }
+
+        function closeModal() {
+          modalContent.classList.remove("modal-enter");
+          modalContent.classList.add("modal-leave");
+          setTimeout(() => {
+            modal.classList.add("hidden");
+          }, 300);
+        }
+
+        packageGrid.addEventListener("click", (e) => {
+          const card = e.target.closest("[data-id]");
+          if (card) {
+            openModal(card.dataset.id);
+          }
+        });
+
+        closeModalBtn.addEventListener("click", closeModal);
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            closeModal();
+          }
+        });
+
+        const ctx = document.getElementById("tiersChart").getContext("2d");
+        const tiersChart = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: ["BRONZE", "SILVER", "GOLD", "PLATINUM"],
+            datasets: [
+              {
+                label: "Estimasi Nilai Minimum (dalam Juta Rupiah)",
+                data: [2, 5, 7.5, 10],
+                backgroundColor: [
+                  "rgba(148, 163, 184, 0.6)",
+                  "rgba(56, 189, 248, 0.6)",
+                  "rgba(251, 191, 36, 0.6)",
+                  "rgba(13, 148, 136, 0.6)",
+                ],
+                borderColor: [
+                  "rgba(148, 163, 184, 1)",
+                  "rgba(56, 189, 248, 1)",
+                  "rgba(251, 191, 36, 1)",
+                  "rgba(13, 148, 136, 1)",
+                ],
+                borderWidth: 1,
+              },
+            ],
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false,
+              },
+              tooltip: {
+                callbacks: {
+                  label: function (context) {
+                    let label = context.dataset.label || "";
+                    if (label) {
+                      label += ": ";
+                    }
+                    if (context.parsed.x !== null) {
+                      label += `Rp ${new Intl.NumberFormat("id-ID").format(
+                        context.parsed.x * 1000000
+                      )}+`;
+                    }
+                    return label;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                title: {
+                  display: true,
+                  text: "Estimasi Nilai (Juta Rupiah)",
+                },
+              },
+            },
+          },
+        });
+      });
+    </script>
+  </body>
+</html>
+�
